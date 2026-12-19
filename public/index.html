@@ -789,16 +789,42 @@ use('tts').then(t=>{tts=t}).catch(()=>{});
 use('dictation').then(d=>{dict=d;if(st.mode==='speak'||st.mode==='chat')render()}).catch(()=>{});
 use('sample').then(s=>{sample=s;if(st.mode==='chat')render()}).catch(()=>{});
 const hasWebSpeech=()=>'speechSynthesis' in window;
+/* Voix du navigateur : chargement, choix de la meilleure voix, repli clair */
+let voices=[],voicesReady=false;
+function loadVoices(){if(!hasWebSpeech())return;const v=speechSynthesis.getVoices();if(v.length){voices=v;voicesReady=true}}
+const voicesP=new Promise(res=>{if(!hasWebSpeech())return res();loadVoices();if(voicesReady)return res();
+  speechSynthesis.addEventListener('voiceschanged',()=>{loadVoices();if(voicesReady)res()});setTimeout(()=>{loadVoices();res()},2500)});
+const VPREF={en:['en-gb','en-us','en-au','en-ie','en-ca','en'],tr:['tr-tr','tr']};
+function pickVoice(code){
+  const list=voices.filter(v=>v.lang.replace('_','-').toLowerCase().split('-')[0]===code);if(!list.length)return null;
+  const score=v=>{const n=v.name.toLowerCase(),l=v.lang.replace('_','-').toLowerCase();let s=0;
+    if(/natural|neural|online/.test(n))s+=6;if(/google/.test(n))s+=5;if(/premium|enhanced|siri/.test(n))s+=4;
+    const i=VPREF[code].indexOf(l);s+=i<0?0:(VPREF[code].length-i);if(v.default)s+=1;return s};
+  return list.sort((a,b)=>score(b)-score(a))[0];
+}
+const hasVoiceFor=code=>!!tts||(hasWebSpeech()&&(!voicesReady||!!pickVoice(code)));
+voicesP.then(()=>{if(st.mode==='listen'&&typeof view!=='undefined'&&view==='prac'&&!pickVoice(LN[st.lang].tts)&&!tts)render()});
+let warned={};
+function noVoiceMsg(code){if(warned[code])return;warned[code]=1;
+  toast(code==='tr'?'Aucune voix turque sur cet appareil. Ouvre l\'application dans Chrome, ou ajoute la voix turque dans les réglages de ton appareil.':'Aucune voix anglaise sur cet appareil. Essaie avec un autre navigateur, comme Chrome.')}
 let speakingBtn=null;
 async function say(text,btn,rate=1){
   if(speakingBtn)speakingBtn.classList.remove('on');speakingBtn=btn||null;if(btn)btn.classList.add('on');
   const done=()=>{if(btn)btn.classList.remove('on')};
   const L=LN[st.lang];
   if(tts){try{await tts.speak(text,{language:L.tts,rate});done();return}catch(e){if(e&&e.code==='not_granted')tts=null;else if(e&&e.code==='viewer_stopped'){done();return}}}
-  if(hasWebSpeech()){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=L.bcp;u.rate=rate*0.95;
-    const v=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(L.tts));if(v)u.voice=v;
-    u.onend=done;u.onerror=done;speechSynthesis.speak(u);return}catch(e){}}
-  done();
+  if(!hasWebSpeech()){noVoiceMsg(L.tts);done();return}
+  if(!voicesReady)await voicesP;
+  const v=pickVoice(L.tts);
+  if(!v){noVoiceMsg(L.tts);done();return}
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=Math.max(.5,rate*.92);u.pitch=1;
+    let fin=false;const end=()=>{if(fin)return;fin=true;clearInterval(keep);done()};
+    u.onend=end;u.onerror=end;
+    const keep=setInterval(()=>{if(!speechSynthesis.speaking)end();else if(speechSynthesis.paused)speechSynthesis.resume()},400);
+    setTimeout(()=>speechSynthesis.speak(u),30);
+  }catch(e){done()}
 }
 
 /* ---------- Progression ---------- */
@@ -954,9 +980,9 @@ function rWrite(w,r){
 }
 /* ---------- Dictée ---------- */
 function rListen(w,r){
-  const s=r.state,audio=tts||hasWebSpeech();
+  const s=r.state,audio=hasVoiceFor(LN[st.lang].tts);
   $('#stage').innerHTML=stageHead('Dictée',`Écoutez et écrivez ce que vous entendez en ${LN[st.lang].name}.`)+
-  `<div class="card">${audio?'':'<p class="hint">La synthèse vocale n\'est pas disponible ici : le mot s\'affiche à la place.</p><p class="mid">'+esc(main(w))+'</p>'}
+  `<div class="card">${audio?'':`<p class="hint">Pas de voix ${st.lang==='tr'?'turque':'anglaise'} sur cet appareil : le mot s'affiche à la place. Pour l'entendre, ouvre l'application dans Chrome.</p>`+'<p class="mid">'+esc(main(w))+'</p>'}
   <div class="row"><button class="spk" id="say" aria-label="Écouter">${SPK}</button><button class="btn" id="slow">Lentement</button></div>
   <input class="field" id="w-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ce que vous entendez" value="${esc(s.val||'')}" ${s.res?'disabled':''} aria-label="Ce que vous entendez">
   ${s.res?`<p class="ans">${esc(main(w))}</p><p class="hint">${esc(w.fr)}</p>`:keysHtml()+`<div class="row"><button class="btn" id="skip">Je ne sais pas</button><button class="btn pri" id="ck">Vérifier <kbd>Entrée</kbd></button></div>`}
