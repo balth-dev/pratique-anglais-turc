@@ -387,8 +387,8 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 32px;color:var(--m
 <script>
 {
 /* ---------- Données ---------- */
-const CATS={greet:'Salutations',phr:'Phrases utiles',num:'Nombres',fam:'Famille',food:'Nourriture',trav:'Voyage',time:'Temps et jours',col:'Couleurs',verb:'Verbes',home:'Maison',body:'Corps',adj:'Adjectifs',q:'Questions',work:'Travail',emo:'Émotions et opinions',conn:'Connecteurs',soc:'Société et actualité',abs:'Idées abstraites',nuance:'Articuler sa pensée',acad:'Registre soutenu',idiom:'Expressions idiomatiques',lit:'Vocabulaire littéraire'};
-const CL={greet:'A1',num:'A1',fam:'A1',food:'A1',col:'A1',body:'A1',q:'A1',phr:'A2',trav:'A2',time:'A2',home:'A2',adj:'A2',verb:'A2',work:'B1',emo:'B1',conn:'B1',soc:'B2',abs:'B2',nuance:'C1',acad:'C1',idiom:'C2',lit:'C2'};
+const CATS={greet:'Salutations',phr:'Phrases utiles',num:'Nombres',fam:'Famille',food:'Nourriture',trav:'Voyage',time:'Temps et jours',col:'Couleurs',verb:'Verbes',verb2:'Verbes du quotidien',shop:'Achats et vêtements',health:'Santé',weather:'Météo et nature',home:'Maison',body:'Corps',adj:'Adjectifs',q:'Questions',work:'Travail',emo:'Émotions et opinions',conn:'Connecteurs',conn2:'Relier ses idées',media:'Médias et culture',soc:'Société et actualité',abs:'Idées abstraites',argu:'Argumenter',nuance:'Articuler sa pensée',acad:'Registre soutenu',idiom:'Expressions idiomatiques',lit:'Vocabulaire littéraire'};
+const CL={greet:'A1',num:'A1',fam:'A1',food:'A1',col:'A1',body:'A1',q:'A1',phr:'A1',time:'A1',verb:'A1',home:'A1',adj:'A1',trav:'A2',verb2:'A2',shop:'A2',health:'A2',weather:'A2',work:'B1',emo:'B1',conn:'B1',conn2:'B1',media:'B1',soc:'B2',abs:'B2',argu:'B2',nuance:'C1',acad:'C1',idiom:'C2',lit:'C2'};
 const LEVELS=[['A1','Débutant'],['A2','Élémentaire'],['B1','Intermédiaire'],['B2','Avancé'],['C1','Autonome'],['C2','Maîtrise']];
 const LI=l=>LEVELS.findIndex(x=>x[0]===l);
 const UNLOCK=0.7;
@@ -551,12 +551,12 @@ adj|chaud|hot/warm|sıcak
 adj|froid|cold|soğuk
 adj|nouveau|new|yeni
 adj|vieux (objet)|old|eski
-adj|facile|easy|kolay
-adj|difficile|difficult/hard|zor
-adj|cher|expensive|pahalı
-adj|bon marché|cheap|ucuz
-adj|heureux|happy|mutlu
-adj|fatigué|tired|yorgun
+adj|facile|easy|kolay|A2
+adj|difficile|difficult/hard|zor|A2
+adj|cher|expensive|pahalı|A2
+adj|bon marché|cheap|ucuz|A2
+adj|heureux|happy|mutlu|A2
+adj|fatigué|tired|yorgun|A2
 q|qui ?|who?|kim?
 q|quoi ?|what?|ne?
 q|où ?|where?|nerede?
@@ -565,7 +565,7 @@ q|pourquoi ?|why?|neden?/niçin?/niye?
 q|comment ?|how?|nasıl?
 q|combien ?|how much?/how many?|ne kadar?/kaç?
 q|lequel ?|which?|hangi?/hangisi?
-work|le travail|work/job|iş
+work|le travail|work/job|iş|A2
 work|la réunion|meeting|toplantı
 work|le collègue|colleague|iş arkadaşı/meslektaş
 work|le salaire|salary|maaş
@@ -576,39 +576,39 @@ work|l'entretien d'embauche|job interview|iş görüşmesi/mülakat
 work|démissionner|to resign/to quit|istifa etmek
 work|embaucher|to hire|işe almak
 work|le chômage|unemployment|işsizlik
-work|les vacances|holidays/vacation/holiday|tatil
+work|les vacances|holidays/vacation/holiday|tatil|A2
 emo|inquiet|worried|endişeli/kaygılı
 emo|déçu|disappointed|hayal kırıklığına uğramış
 emo|fier|proud|gururlu
-emo|en colère|angry|kızgın/sinirli
-emo|surpris|surprised|şaşırmış/şaşkın
+emo|en colère|angry|kızgın/sinirli|A2
+emo|surpris|surprised|şaşırmış/şaşkın|A2
 emo|jaloux|jealous|kıskanç
 emo|à mon avis|in my opinion|bence/bana göre
-emo|je suis d'accord|I agree|katılıyorum
+emo|je suis d'accord|I agree|katılıyorum|A2
 emo|je ne suis pas d'accord|I disagree/I don't agree|katılmıyorum
-emo|avoir peur|to be afraid|korkmak
+emo|avoir peur|to be afraid|korkmak|A2
 emo|s'ennuyer|to be bored/to get bored|sıkılmak
 emo|espérer|to hope|ummak/umut etmek
-conn|parce que|because|çünkü
-conn|donc|so/therefore|bu yüzden/yani
-conn|mais|but|ama/fakat
+conn|parce que|because|çünkü|A2
+conn|donc|so/therefore|bu yüzden/yani|A2
+conn|mais|but|ama/fakat|A2
 conn|cependant|however|ancak/yine de
-conn|avant|before|önce
-conn|après|after/afterwards|sonra
-conn|si (condition)|if|eğer
+conn|avant|before|önce|A2
+conn|après|after/afterwards|sonra|A2
+conn|si (condition)|if|eğer|A2
 conn|bien que|although/even though|rağmen
-conn|d'abord|first/first of all|önce/ilk olarak
-conn|enfin|finally/at last|sonunda/nihayet
-conn|par exemple|for example/for instance|örneğin/mesela
-soc|le gouvernement|government|hükümet
+conn|d'abord|first/first of all|önce/ilk olarak|A2
+conn|enfin|finally/at last|sonunda/nihayet|A2
+conn|par exemple|for example/for instance|örneğin/mesela|A2
+soc|le gouvernement|government|hükümet|B1
 soc|l'élection|election|seçim
-soc|l'environnement|environment|çevre
+soc|l'environnement|environment|çevre|B1
 soc|le réchauffement climatique|global warming/climate change|küresel ısınma
-soc|la pollution|pollution|kirlilik
+soc|la pollution|pollution|kirlilik|B1
 soc|l'inégalité|inequality|eşitsizlik
-soc|la loi|law|kanun/yasa
+soc|la loi|law|kanun/yasa|B1
 soc|la santé publique|public health|halk sağlığı
-soc|l'économie|economy|ekonomi
+soc|l'économie|economy|ekonomi|B1
 soc|la crise|crisis|kriz
 soc|le citoyen|citizen|vatandaş
 soc|les droits de l'homme|human rights|insan hakları
@@ -646,18 +646,18 @@ acad|l'essor|rise/boom|yükseliş
 acad|préconiser|to recommend/to advocate|önermek/tavsiye etmek
 acad|la contrainte|constraint|kısıtlama/kısıt
 acad|pérenne|lasting/sustainable|kalıcı/sürdürülebilir
-idiom|coûter les yeux de la tête|to cost an arm and a leg|ateş pahası olmak
-idiom|il pleut des cordes|it's raining cats and dogs|bardaktan boşanırcasına yağıyor
-idiom|poser un lapin|to stand someone up|birini ekmek/ekmek
+idiom|coûter les yeux de la tête|to cost an arm and a leg|ateş pahası olmak|B2
+idiom|il pleut des cordes|it's raining cats and dogs|bardaktan boşanırcasına yağıyor|B2
+idiom|poser un lapin|to stand someone up|birini ekmek/ekmek|B2
 idiom|avoir le cafard|to feel blue/to be down in the dumps|morali bozuk olmak/canı sıkılmak
 idiom|mettre la charrue avant les bœufs|to put the cart before the horse|dereyi görmeden paçaları sıvamak
-idiom|la goutte d'eau qui fait déborder le vase|the last straw/the straw that broke the camel's back|bardağı taşıran son damla
-idiom|tourner autour du pot|to beat around the bush|lafı dolandırmak
-idiom|casser les pieds|to get on someone's nerves|başının etini yemek/sinirine dokunmak
-idiom|être dans la lune|to have one's head in the clouds|dalgın olmak/aklı başka yerde olmak
+idiom|la goutte d'eau qui fait déborder le vase|the last straw/the straw that broke the camel's back|bardağı taşıran son damla|C1
+idiom|tourner autour du pot|to beat around the bush|lafı dolandırmak|C1
+idiom|casser les pieds|to get on someone's nerves|başının etini yemek/sinirine dokunmak|C1
+idiom|être dans la lune|to have one's head in the clouds|dalgın olmak/aklı başka yerde olmak|B2
 idiom|appeler un chat un chat|to call a spade a spade|dobra konuşmak/açık konuşmak
-idiom|faire d'une pierre deux coups|to kill two birds with one stone|bir taşla iki kuş vurmak
-idiom|mieux vaut tard que jamais|better late than never|geç olsun güç olmasın
+idiom|faire d'une pierre deux coups|to kill two birds with one stone|bir taşla iki kuş vurmak|B2
+idiom|mieux vaut tard que jamais|better late than never|geç olsun güç olmasın|B2
 lit|éphémère|ephemeral/fleeting|geçici/fani
 lit|le hasard|chance/coincidence|tesadüf/rastlantı
 lit|la désinvolture|offhandedness/nonchalance|umursamazlık/kayıtsızlık
@@ -667,8 +667,88 @@ lit|la quintessence|quintessence/essence|öz
 lit|l'opprobre|disgrace/opprobrium|rezalet/yüz karası
 lit|péremptoire|peremptory|kesin/kestirip atan
 lit|le palliatif|stopgap/palliative|geçici çözüm
-lit|la nostalgie|nostalgia|nostalji/özlem`;
-const V=RAW.split('\n').map(l=>{const [c,fr,en,tr]=l.split('|');return{id:c+':'+en.split('/')[0].toLowerCase(),c,l:CL[c],fr,en:en.split('/'),tr:tr.split('/')}});
+lit|la nostalgie|nostalgia|nostalji/özlem
+verb2|partir|to leave|ayrılmak/gitmek/çıkmak
+verb2|arriver|to arrive|varmak/gelmek
+verb2|attendre|to wait|beklemek
+verb2|oublier|to forget|unutmak
+verb2|rencontrer|to meet|tanışmak/buluşmak
+verb2|commencer|to start/to begin|başlamak
+verb2|finir|to finish/to end|bitirmek
+verb2|chercher|to look for/to search|aramak
+verb2|trouver|to find|bulmak
+verb2|perdre|to lose|kaybetmek
+verb2|envoyer|to send|göndermek/yollamak
+verb2|apprendre|to learn|öğrenmek
+shop|le magasin|shop/store|mağaza/dükkân/dükkan
+shop|la chemise|shirt|gömlek
+shop|le pantalon|trousers/pants|pantolon
+shop|la robe|dress|elbise
+shop|les chaussures|shoes|ayakkabı
+shop|le manteau|coat|mont/palto
+shop|la taille (vêtement)|size|beden
+shop|essayer (un vêtement)|to try on|denemek
+shop|payer|to pay|ödemek
+shop|la carte bancaire|bank card/credit card/card|banka kartı/kredi kartı
+shop|le prix|price|fiyat
+shop|les soldes|sales/the sales|indirim
+health|le médecin|doctor|doktor
+health|la pharmacie|pharmacy/chemist's|eczane
+health|le médicament|medicine/medication|ilaç
+health|la fièvre|fever/temperature|ateş
+health|malade|sick/ill|hasta
+health|l'hôpital|hospital|hastane
+health|le rendez-vous|appointment|randevu
+health|la douleur|pain|ağrı/acı
+health|avoir mal à la tête|to have a headache|başı ağrımak
+health|se reposer|to rest|dinlenmek
+weather|il pleut|it's raining/it is raining|yağmur yağıyor
+weather|il neige|it's snowing/it is snowing|kar yağıyor
+weather|le soleil|sun|güneş
+weather|le vent|wind|rüzgâr/rüzgar
+weather|le nuage|cloud|bulut
+weather|l'hiver|winter|kış
+weather|l'été|summer|yaz
+weather|le printemps|spring|ilkbahar/bahar
+weather|l'automne|autumn/fall|sonbahar
+weather|la montagne|mountain|dağ
+weather|la forêt|forest|orman
+conn2|pourtant|yet/and yet|yine de/oysa
+conn2|alors que|whereas/while|oysa/halbuki
+conn2|puisque|since/as|madem/madem ki
+conn2|grâce à|thanks to|sayesinde
+conn2|à cause de|because of|yüzünden/nedeniyle
+conn2|au lieu de|instead of|yerine
+conn2|en effet|indeed|gerçekten de/nitekim
+conn2|d'ailleurs|besides/moreover|zaten/üstelik
+conn2|afin de|in order to/so as to|amacıyla/için
+conn2|au moins|at least|en azından
+media|les informations (actualités)|news/the news|haberler
+media|le journal|newspaper|gazete
+media|l'article|article|makale/yazı
+media|l'émission|programme/program/show|program
+media|la publicité|advertising/advert/ad|reklam
+media|les réseaux sociaux|social media/social networks|sosyal medya
+media|l'exposition|exhibition|sergi
+media|le roman|novel|roman
+media|le spectacle|show/performance|gösteri
+media|l'auteur|author/writer|yazar
+argu|malgré|despite|rağmen
+argu|en dépit de|in spite of|-e rağmen/-e karşın/karşın
+argu|quant à|as for/as regards|-e gelince/gelince
+argu|d'une part… d'autre part|on the one hand… on the other hand|bir yandan… öte yandan
+argu|il est vrai que|it is true that|şu doğru ki/doğrudur ki
+argu|en outre|furthermore/moreover/in addition|ayrıca/bunun yanı sıra
+argu|ainsi|thus|böylece/bu şekilde
+argu|en fin de compte|ultimately/in the end|sonuçta/nihayetinde
+argu|certes|admittedly|elbette/gerçi
+idiom|avoir un poil dans la main|to be bone idle/to be very lazy|elini sıcak sudan soğuk suya sokmamak/çok tembel olmak
+idiom|se mettre le doigt dans l'œil|to be completely wrong/to be way off the mark|fena halde yanılmak
+idiom|jeter de l'huile sur le feu|to add fuel to the fire|yangına körükle gitmek
+idiom|avoir d'autres chats à fouetter|to have other fish to fry|daha önemli işleri olmak
+idiom|les carottes sont cuites|the game is up/it's all over|iş işten geçti
+idiom|chercher midi à quatorze heures|to overcomplicate things|işi gereksiz yere karmaşıklaştırmak/basit şeyi zorlaştırmak`;
+const V=RAW.split('\n').map(l=>{const [c,fr,en,tr,lv]=l.split('|');return{id:c+':'+en.split('/')[0].toLowerCase(),c,l:lv||CL[c],fr,en:en.split('/'),tr:tr.split('/')}});
 const S=[
 ['Je bois du thé le matin.','I drink tea in the morning.','Sabahları çay içerim.'],
 ['Où est la gare ?','Where is the train station?','Tren istasyonu nerede?'],
@@ -708,11 +788,34 @@ const S=[
 ['Il va sans dire que la situation est complexe.','It goes without saying that the situation is complex.','Durumun karmaşık olduğunu söylemeye gerek yok.','C1'],
 ['Ce projet a suscité de nombreuses critiques.','This project has sparked a lot of criticism.','Bu proje birçok eleştiriye yol açtı.','C1'],
 ['Il faut remettre en question nos habitudes.','We need to question our habits.','Alışkanlıklarımızı sorgulamamız gerekiyor.','C1'],
-['Ce restaurant coûte les yeux de la tête.','This restaurant costs an arm and a leg.','Bu restoran ateş pahası.','C2'],
-['Arrête de tourner autour du pot.','Stop beating around the bush.','Lafı dolandırmayı bırak.','C2'],
-['Ce fut la goutte d\'eau qui fit déborder le vase.','That was the last straw.','Bu, bardağı taşıran son damla oldu.','C2'],
-['Nous avons fait d\'une pierre deux coups.','We killed two birds with one stone.','Bir taşla iki kuş vurduk.','C2'],
-['Mieux vaut tard que jamais.','Better late than never.','Geç olsun güç olmasın.','C2']
+['Ce restaurant coûte les yeux de la tête.','This restaurant costs an arm and a leg.','Bu restoran ateş pahası.','B2'],
+['Arrête de tourner autour du pot.','Stop beating around the bush.','Lafı dolandırmayı bırak.','C1'],
+['Ce fut la goutte d\'eau qui fit déborder le vase.','That was the last straw.','Bu, bardağı taşıran son damla oldu.','C1'],
+['Nous avons fait d\'une pierre deux coups.','We killed two birds with one stone.','Bir taşla iki kuş vurduk.','B2'],
+['Mieux vaut tard que jamais.','Better late than never.','Geç olsun güç olmasın.','B2'],
+['Je pense qu\'il va pleuvoir cet après-midi.','I think it is going to rain this afternoon.','Bence bu öğleden sonra yağmur yağacak.','B1'],
+['Le livre que tu m\'as prêté était passionnant.','The book you lent me was fascinating.','Bana ödünç verdiğin kitap çok sürükleyiciydi.','B1'],
+['Quand j\'étais petit, j\'habitais à la campagne.','When I was little, I lived in the countryside.','Küçükken kırsalda yaşıyordum.','B1'],
+['Il faut que je parte tôt demain.','I have to leave early tomorrow.','Yarın erken çıkmam gerekiyor.','B1'],
+['Nous sommes allés au cinéma au lieu de rester à la maison.','We went to the cinema instead of staying at home.','Evde kalmak yerine sinemaya gittik.','B1'],
+['Grâce à ton aide, j\'ai réussi mon examen.','Thanks to your help, I passed my exam.','Senin yardımın sayesinde sınavımı geçtim.','B1'],
+['Si j\'avais su, je serais venu plus tôt.','If I had known, I would have come earlier.','Bilseydim daha erken gelirdim.','B2'],
+['Malgré la crise, l\'entreprise a continué à embaucher.','Despite the crisis, the company kept hiring.','Krize rağmen şirket işe almaya devam etti.','B2'],
+['Le projet a été approuvé par le conseil municipal.','The project was approved by the city council.','Proje belediye meclisi tarafından onaylandı.','B2'],
+['Il est important que chacun prenne ses responsabilités.','It is important that everyone takes responsibility.','Herkesin sorumluluk alması önemlidir.','B2'],
+['Quant à moi, je préfère attendre les résultats.','As for me, I prefer to wait for the results.','Bana gelince, sonuçları beklemeyi tercih ederim.','B2'],
+['D\'une part c\'est pratique, d\'autre part c\'est cher.','On the one hand it is practical, on the other hand it is expensive.','Bir yandan pratik, öte yandan pahalı.','B2'],
+['Quoi qu\'il en soit, nous devrons prendre une décision.','Be that as it may, we will have to make a decision.','Her ne olursa olsun, bir karar vermek zorunda kalacağız.','C1'],
+['Loin de résoudre le problème, cette mesure l\'a aggravé.','Far from solving the problem, this measure made it worse.','Bu önlem sorunu çözmek bir yana, daha da kötüleştirdi.','C1'],
+['À supposer que ce soit vrai, qu\'est-ce que cela changerait ?','Assuming that it is true, what difference would it make?','Bunun doğru olduğunu varsaysak bile ne değişirdi?','C1'],
+['Faute de preuves, l\'enquête a été classée.','For lack of evidence, the investigation was closed.','Kanıt yetersizliğinden soruşturma kapatıldı.','C1'],
+['Il n\'en demeure pas moins que des efforts restent à faire.','The fact remains that more effort is needed.','Yine de daha fazla çaba gösterilmesi gerektiği bir gerçek.','C1'],
+['Il a beau s\'en défendre, tout le monde a compris.','However much he denies it, everyone has understood.','Ne kadar inkâr etse de herkes anladı.','C2'],
+['Eût-il été prévenu, il n\'aurait rien changé.','Even had he been warned, he would not have changed anything.','Önceden uyarılmış olsaydı bile hiçbir şeyi değiştirmezdi.','C2'],
+['Les carottes sont cuites : il est trop tard pour reculer.','The game is up: it is too late to back out.','İş işten geçti: geri adım atmak için çok geç.','C2'],
+['N\'en déplaise à ses détracteurs, son œuvre demeure incontournable.','Whatever his detractors may say, his work remains essential.','Eleştirmenleri ne derse desin, eseri vazgeçilmez olmaya devam ediyor.','C2'],
+['Il ne faut surtout pas jeter de l\'huile sur le feu.','We really must not add fuel to the fire.','Yangına körükle gitmemek lazım.','C2'],
+['À force de chercher midi à quatorze heures, il a tout compliqué.','By constantly overcomplicating things, he made a mess of everything.','Basit şeyleri sürekli karmaşıklaştırarak her şeyi içinden çıkılmaz hale getirdi.','C2']
 ].map(([fr,en,tr,l],i)=>({id:'s:'+en.toLowerCase(),fr,en,tr,l:l||'A1 A1 A1 A2 A2 A1 A2 A1 A1 A2 A2 A2 A1 A2 A2 A2 A2 A2 A2 A1 A2 A1 A2 A1'.split(' ')[i]}));
 const TIPS={
 tr:[
@@ -850,6 +953,8 @@ function record(id,ok,soft){
   saveAll();renderSide();
 }
 const isUnl=l=>LI(l)<=LI(st.unl[st.lang]);
+const catLvls=k=>LEVELS.map(x=>x[0]).filter(l=>V.some(w=>w.c===k&&w.l===l));
+const catIn=k=>st.lvl==='all'?catLvls(k).some(isUnl):catLvls(k).includes(st.lvl);
 const inLvl=x=>st.lvl==='all'?isUnl(x.l):x.l===st.lvl;
 function pool(){const b=V.filter(inLvl);return st.cat==='all'?b:b.filter(w=>w.c===st.cat)}
 function sentPool(){const b=S.filter(inLvl);return b.length?b:S.filter(x=>isUnl(x.l))}
@@ -900,9 +1005,9 @@ function renderSide(){
   const catRow=(key,name,list)=>{const sc=list.reduce((s,w)=>s+(prog[w.id]?prog[w.id].b:0),0)/(list.length*5)*100;
     const seen=list.filter(w=>prog[w.id]).length;
     return`<button data-c="${key}" id="c-${key}" aria-pressed="${st.cat===key}"><span>${name}</span><em>${seen}/${list.length}</em><div class="bar"><i style="width:${sc.toFixed(0)}%"></i></div></button>`};
-  const ck=Object.keys(CATS).filter(k=>st.lvl==='all'?isUnl(CL[k]):CL[k]===st.lvl);
+  const ck=Object.keys(CATS).filter(catIn);
   if(st.cat!=='all'&&!ck.includes(st.cat))st.cat='all';
-  $('#cats').innerHTML=catRow('all',st.lvl==='all'?'Tous les niveaux débloqués':'Tout le niveau '+st.lvl,V.filter(inLvl))+ck.map(k=>catRow(k,CATS[k]+(st.lvl==='all'?' · '+CL[k]:''),V.filter(w=>w.c===k))).join('');
+  $('#cats').innerHTML=catRow('all',st.lvl==='all'?'Tous les niveaux débloqués':'Tout le niveau '+st.lvl,V.filter(inLvl))+ck.map(k=>catRow(k,CATS[k]+(st.lvl==='all'?' · '+catLvls(k).join('/'):''),V.filter(w=>w.c===k&&inLvl(w)))).join('');
   renderPath();if(!mePop)renderMe();
   const t=TIPS[L][st.tip%TIPS[L].length];
   $('#tipT').textContent='Astuce · '+t[0];
@@ -966,11 +1071,12 @@ function rQuiz(w,r){
   if(!s.dir&&s.pick==null&&!s.said){s.said=1}
 }
 /* ---------- Correction de saisie ---------- */
-function check(input,answers){
+/* À partir du B2, un oubli d'accent ou de lettre turque compte comme une erreur, comme dans un vrai examen */
+function check(input,answers,lv){
   const L=st.lang,a=norm(input,L);if(!a)return{ok:false};
   const cands=answers.flatMap(x=>{const n=norm(x,L);return L==='en'&&n.startsWith('to ')?[n,n.slice(3)]:[n]});
   if(cands.includes(a))return{ok:true};
-  if(cands.some(c=>fold(c)===fold(a)))return{ok:true,acc:true};
+  if(cands.some(c=>fold(c)===fold(a)))return LI(lv||'A1')>=3?{ok:false,acc:true}:{ok:true,acc:true};
   return{ok:false};
 }
 function keysHtml(){return st.lang==='tr'?`<div class="keys" aria-label="Lettres turques">${TRKEYS.map(k=>`<button data-k="${k}" tabindex="-1">${k}</button>`).join('')}</div>`:''}
@@ -984,9 +1090,9 @@ function rWrite(w,r){
   ${s.res?'':keysHtml()}
   ${s.res?'':`<div class="row"><button class="btn" id="hint">Indice</button><button class="btn pri" id="ck">Vérifier <kbd>Entrée</kbd></button></div>`}
   ${s.hint&&!s.res?`<p class="hint">Commence par « ${esc(main(w).slice(0,Math.ceil(main(w).length/3)))}… »</p>`:''}
-  </div>${s.res?fbHtml(s.res.ok,s.res.ok?(s.res.acc?`Presque parfait ! Attention aux accents : <b>${esc(main(w))}</b>`:`Exact : <b>${esc(main(w))}</b>`):`Réponse attendue : <b>${esc(main(w))}</b>${tgt(w).length>1?' (ou '+esc(tgt(w).slice(1).join(', '))+')':''}`):''}`;
+  </div>${s.res?fbHtml(s.res.ok,s.res.ok?(s.res.acc?`Presque parfait ! Attention aux accents : <b>${esc(main(w))}</b>`:`Exact : <b>${esc(main(w))}</b>`):`${s.res.acc?'Les accents comptent à partir du B2. ':''}Réponse attendue : <b>${esc(main(w))}</b>${tgt(w).length>1?' (ou '+esc(tgt(w).slice(1).join(', '))+')':''}`):''}`;
   const inp=$('#w-in');
-  const go=()=>{s.val=inp.value;if(!s.val.trim())return;s.res=check(s.val,tgt(w));answer(s.res.ok);render();say(main(w))};
+  const go=()=>{s.val=inp.value;if(!s.val.trim())return;s.res=check(s.val,tgt(w),w.l);answer(s.res.ok);render();say(main(w))};
   if(!s.res){inp.focus();bindKeys(inp)}
   keyH=e=>{if(e.key==='Enter'){s.res?next():go();return true}};
   $('#stage').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.k)return;if(b.id==='ck')go();else if(b.id==='nx')next();else if(b.id==='hint'){s.val=inp.value;s.hint=1;render()}};
@@ -1001,7 +1107,7 @@ function rListen(w,r){
   ${s.res?`<p class="ans">${esc(main(w))}</p><p class="hint">${esc(w.fr)}</p>`:keysHtml()+`<div class="row"><button class="btn" id="skip">Je ne sais pas</button><button class="btn pri" id="ck">Vérifier <kbd>Entrée</kbd></button></div>`}
   </div>${s.res?fbHtml(s.res.ok,s.res.ok?(s.res.acc?'Bien entendu ! Vérifiez juste les accents.':'Parfait !'):'Pas tout à fait. Réécoutez en lisant la bonne réponse.'):''}`;
   const inp=$('#w-in');
-  const go=skip=>{s.val=inp.value;if(!skip&&!s.val.trim())return;s.res=skip?{ok:false}:check(s.val,tgt(w));answer(s.res.ok);render()};
+  const go=skip=>{s.val=inp.value;if(!skip&&!s.val.trim())return;s.res=skip?{ok:false}:check(s.val,tgt(w),w.l);answer(s.res.ok);render()};
   if(!s.res){inp.focus();bindKeys(inp)}
   keyH=e=>{if(e.key==='Enter'){s.res?next():go();return true}};
   $('#stage').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.k)return;
@@ -1365,7 +1471,7 @@ function renderPBar(){
   $('#p-title').textContent=`${LN[L].name[0].toUpperCase()+LN[L].name.slice(1)} · ${st.lvl==='all'?'Révision de tous les niveaux':'Niveau '+st.lvl}`;
   if(!mePop)renderMe();
   $('#p-sub').textContent=`${xp} / ${st.goal} XP aujourd'hui · ${streak()} jour${streak()>1?'s':''} de suite`;
-  const ck=Object.keys(CATS).filter(k=>st.lvl==='all'?isUnl(CL[k]):CL[k]===st.lvl);
+  const ck=Object.keys(CATS).filter(catIn);
   $('#p-cat').innerHTML=`<option value="all">Tous les thèmes</option>`+ck.map(k=>`<option value="${k}" ${st.cat===k?'selected':''}>${CATS[k]}</option>`).join('');
   $('#p-cat').parentElement.style.display=['build','speak','chat'].includes(st.mode)?'none':'';
   const at=$('#t-'+st.mode);if(at&&matchMedia('(max-width:600px)').matches)requestAnimationFrame(()=>{const T=$('#ptabs');T.scrollLeft=Math.max(0,at.offsetLeft-T.clientWidth/2+at.offsetWidth/2)});
