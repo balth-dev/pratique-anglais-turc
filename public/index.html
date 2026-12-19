@@ -101,6 +101,9 @@ header>*{position:relative;z-index:1}
 .obin{font-size:20px;padding:16px 20px;border-radius:18px;border:2px solid var(--line);background:var(--card);font-weight:600}
 .obin:focus{border-color:var(--brand);outline:none}
 .obword{font-size:clamp(28px,5vw,40px);font-weight:800;color:var(--brand2);text-align:center;margin:0}
+.obsent{font-size:clamp(20px,3.6vw,26px);font-weight:800;color:var(--brand2);text-align:center;margin:0;line-height:1.35}
+.rise .obsent{animation:rise .4s ease-out both}
+.obkeys{justify-content:center}
 .obskip{align-self:center;color:var(--mut);font-weight:700;padding:10px 16px;border-radius:999px;min-height:44px}
 .obskip:hover{background:var(--soft)}
 .obgo{margin-top:auto;position:sticky;bottom:0;padding:16px 0 4px;background:linear-gradient(transparent,var(--bg) 30%)}
@@ -1242,19 +1245,33 @@ function obProgress(){
   const k=ob.key,fixed=2+ob.langs.length+1;let done=ob.hist.length,remain=0;
   const tl=testLangs();
   if(k==='result')return 1;
-  for(const l of tl){const t=ob.tests[l];if(!t)remain+=4;else if(!t.done)remain+=Math.max(1,(6-t.cur)*2-t.n)}
+  for(const l of tl){const t=ob.tests[l];if(!t)remain+=4;else if(!t.done)remain+=Math.max(1,(6-t.cur)*3-t.n)}
   if(k==='lang')remain+=fixed+2;
   return Math.min(.96,done/(done+remain+Math.max(0,fixed-done)+1));
 }
-function pickQ(l){const t=ob.tests[l],lv=LEVELS[t.cur][0];const pool=V.filter(w=>w.l===lv&&!t.used.includes(w.id));const w=pool[Math.random()*pool.length|0];t.used.push(w.id);
-  const ds=shuf(V.filter(x=>x.l===lv&&x!==w&&x.fr!==w.fr)).slice(0,3);t.q={id:w.id,opts:shuf([w,...ds]).map(x=>x.id)}}
-function startTest(l){const s=ob.self[l],c=Math.min(s-1,4);ob.tests[l]={cur:c,start:c,n:0,ok:0,placed:null,used:[],done:false,q:null};pickQ(l)}
+/* Test de placement : 4 questions par niveau (mot, écriture, phrase, mot), 3/4 pour valider un niveau */
+const QTYPES=['w','r','s','w'];
+function pickQ(l){const t=ob.tests[l],lv=LEVELS[t.cur][0];let type=QTYPES[t.n%4];
+  const sp=S.filter(x=>x.l===lv&&!t.used.includes(x.id));if(type==='s'&&!sp.length)type='w';
+  if(type==='s'){const x=sp[Math.random()*sp.length|0];t.used.push(x.id);
+    const near=S.filter(y=>y!==x&&Math.abs(LI(y.l)-t.cur)<=1);const ds=shuf(near.length>=3?near:S.filter(y=>y!==x)).slice(0,3);
+    t.q={type,id:x.id,opts:shuf([x,...ds]).map(y=>y.id)};return}
+  const pool=V.filter(w=>w.l===lv&&!t.used.includes(w.id));const w=pool[Math.random()*pool.length|0];t.used.push(w.id);
+  if(type==='r'){t.q={type,id:w.id};return}
+  const same=V.filter(x=>x.c===w.c&&x!==w&&x.fr!==w.fr),lvl=V.filter(x=>x.l===lv&&x!==w&&x.fr!==w.fr&&x.c!==w.c);
+  const ds=[...shuf(same).slice(0,3)];for(const x of shuf(lvl)){if(ds.length>=3)break;ds.push(x)}
+  t.q={type,id:w.id,opts:shuf([w,...ds]).map(x=>x.id)}}
+function startTest(l){const s=ob.self[l],c=Math.min(s-1,4);ob.tests[l]={cur:c,start:c,n:0,ok:0,placed:null,low:c,used:[],done:false,q:null};pickQ(l)}
 function answerQ(l,ok){const t=ob.tests[l];t.n++;if(ok)t.ok++;
-  if(t.n<2){pickQ(l);return}
-  if(t.ok===2){t.placed=t.cur;if(t.cur>=5)t.done=true;else{t.cur++;t.n=0;t.ok=0;pickQ(l)}}
-  else if(t.ok===1){t.placed=t.cur;t.done=true}
-  else{if(t.placed==null)t.placed=Math.max(0,t.cur-1);t.done=true}
-}
+  const bad=t.n-t.ok;
+  if(t.ok>=3){/* niveau validé */t.placed=t.cur;
+    if(t.cur>=5||t.cur<t.start){t.done=true;return}
+    t.cur++;t.n=0;t.ok=0;pickQ(l);return}
+  if(bad>=2){/* niveau non validé */
+    if(t.placed==null&&t.cur>0&&t.cur===t.low){t.cur--;t.low=t.cur;t.n=0;t.ok=0;pickQ(l);return}
+    if(t.placed==null)t.placed=0;t.done=true;return}
+  pickQ(l)}
+const qWord=(l,T)=>T.q.type==='s'?S.find(x=>x.id===T.q.id):V.find(x=>x.id===T.q.id);
 const clock=(m,i)=>{const a=m/60*2*Math.PI,x=20+14*Math.sin(a),y=20-14*Math.cos(a);return`<svg class="oic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="var(--soft)" stroke="var(--brand)" stroke-width="2.5"/><path d="M20 20V6A14 14 0 ${m>30?1:0} 1 ${x.toFixed(1)} ${y.toFixed(1)}Z" fill="var(--brand)" opacity="${.45+i*.18}"/><circle cx="20" cy="20" r="2.5" fill="var(--brand2)"/><rect x="16" y="0" width="8" height="4" rx="2" fill="var(--brand)"/></svg>`};
 const letter=i=>`<span class="olet" aria-hidden="true">${'ABCD'[i]}</span>`;
 const sig=n=>`<span class="sig" aria-hidden="true">${[0,1,2,3].map(i=>`<i class="${i<n?'f':''}"></i>`).join('')}</span>`;
@@ -1270,15 +1287,22 @@ function drawOnb(){
     body=`<div class="obopts">${GOALS.map(([v,n,d,x],i)=>`<button class="obopt" data-o="${v}" aria-pressed="${ob.sel===String(v)}">${clock([3,10,15,30][i],i)}<span>${d} · ${n}<small>${x} · objectif ${v} XP</small></span></button>`).join('')}</div>`;canGo=ob.sel!=null}
   else if(k==='name'){q='Choisis ton pseudo !';sub='Il s\'affichera dans ta bulle en haut de l\'application. Tu pourras le changer en touchant la bulle.';
     body=`<input class="obin" id="ob-name" maxlength="30" autocomplete="nickname" placeholder="Ton pseudo" value="${esc(ob.name)}" aria-label="Ton pseudo">`;canGo=true;goTxt=ob.name?'Continuer':'Passer'}
-  else if(t==='tin'){q=`Faisons un petit test en ${L.name} pour trouver ton niveau.`;sub='Quelques mots, de plus en plus difficiles. Si tu ne sais pas, dis-le : pas besoin de deviner.';canGo=true;goTxt='Commencer le test'}
-  else if(t==='q'){const T=ob.tests[l],w=V.find(x=>x.id===T.q.id);q=`Que veut dire ce mot en ${L.name} ?`;sub=`Niveau testé : ${LEVELS[T.cur][0]}`;
-    body=`<p class="obword">${esc(w[l][0])}</p><div class="obopts">${T.q.opts.map((id,i)=>{const x=V.find(v=>v.id===id);return`<button class="obopt" data-o="${esc(id)}" aria-pressed="${ob.sel===id}">${letter(i)}${esc(x.fr)}</button>`}).join('')}</div><button class="obskip" data-o="__skip">Je ne sais pas</button>`;canGo=ob.sel!=null&&ob.sel!=='__skip'}
+  else if(t==='tin'){q=`Faisons un petit test en ${L.name} pour trouver ton niveau.`;sub='Des mots à reconnaître, des mots à écrire et des phrases à comprendre, de plus en plus difficiles. Il faut 3 bonnes réponses sur 4 pour valider un niveau. Si tu ne sais pas, dis-le : pas besoin de deviner.';canGo=true;goTxt='Commencer le test'}
+  else if(t==='q'){const T=ob.tests[l],w=qWord(l,T),lvT=`Niveau testé : ${LEVELS[T.cur][0]} · question ${T.n+1} sur 4`;sub=lvT;
+    const skip=`<button class="obskip" data-o="__skip">Je ne sais pas</button>`;
+    if(T.q.type==='s'){q=`Que veut dire cette phrase ?`;
+      body=`<p class="obsent" lang="${l}">${esc(w[l])}</p><div class="obopts">${T.q.opts.map((id,i)=>{const x=S.find(v=>v.id===id);return`<button class="obopt" data-o="${esc(id)}" aria-pressed="${ob.sel===id}">${letter(i)}${esc(x.fr)}</button>`}).join('')}</div>${skip}`;canGo=ob.sel!=null&&ob.sel!=='__skip'}
+    else if(T.q.type==='r'){q=`Écris ce mot en ${L.name} :`;
+      body=`<p class="obword">${esc(w.fr)}</p><input class="obin" id="ob-ans" lang="${l}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ta réponse en ${L.name}" value="${esc(ob.typed||'')}" aria-label="Ta réponse en ${L.name}">${l==='tr'?`<div class="keys obkeys" aria-label="Lettres turques">${TRKEYS.map(k=>`<button data-k="${k}" tabindex="-1">${k}</button>`).join('')}</div>`:''}${skip}`;canGo=!!(ob.typed||'').trim();goTxt='Vérifier'}
+    else{q=`Que veut dire ce mot en ${L.name} ?`;
+      body=`<p class="obword" lang="${l}">${esc(w[l][0])}</p><div class="obopts">${T.q.opts.map((id,i)=>{const x=V.find(v=>v.id===id);return`<button class="obopt" data-o="${esc(id)}" aria-pressed="${ob.sel===id}">${letter(i)}${esc(x.fr)}</button>`}).join('')}</div>${skip}`;canGo=ob.sel!=null&&ob.sel!=='__skip'}}
   else if(k==='result'){q=`${ob.name?'Bravo '+esc(ob.name)+' ! ':'Bravo ! '}Voici ton point de départ.`;sub='Les niveaux suivants se débloquent au fil de tes progrès.';
     body=`<div class="res">${ob.langs.map(l=>{const pl=ob.self[l]>0?ob.tests[l].placed:0,lv=LEVELS[pl];
       return`<div class="resl"><h3>${LN[l].name[0].toUpperCase()+LN[l].name.slice(1)}</h3><b>${lv[0]}</b> <span>${lv[1]}</span><p>${ob.self[l]>0?'Estimé grâce au test.':'On commence par les bases.'}</p><div class="lv">${LEVELS.map((x,i)=>`<span class="${i<=pl?'on':''}">${x[0]}</span>`).join('')}</div></div>`}).join('')}</div>`;canGo=true;goTxt='C\'est parti !'}
   $('#onb').innerHTML=`<div class="ob"><div class="obtop"><button id="ob-back" aria-label="Retour" ${back?'':'disabled'}><svg viewBox="0 0 24 24"><path d="M20 12H5m6-7l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="obbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(obProgress()*100)}"><i style="width:${Math.max(4,obProgress()*100)}%"></i></div></div>
   <div class="obq${fresh?' pop':''}">${MASCOT}<div class="bubble">${q}${sub?`<small>${sub}</small>`:''}</div></div><div class="obbody${fresh?' rise':''}">${body}</div>
   <div class="obgo"><button id="ob-go" ${canGo?'':'disabled'}>${goTxt}</button></div></div>`;
+  const ai=$('#ob-ans');if(ai){ai.focus();ai.oninput=()=>{ob.typed=ai.value;$('#ob-go').disabled=!ai.value.trim()}}
   const ni=$('#ob-name');if(ni){ni.focus();ni.oninput=()=>{ob.name=ni.value.trim();$('#ob-go').textContent=ob.name?'Continuer':'Passer'}}
 }
 function obGo(){
@@ -1288,7 +1312,10 @@ function obGo(){
   else if(k==='goal'){ob.goal=+ob.sel}
   else if(k==='name'){const ni=$('#ob-name');ob.name=ni?ni.value.trim().slice(0,30):''}
   else if(t==='tin'){startTest(l)}
-  else if(t==='q'){const T=ob.tests[l];answerQ(l,ob.sel===T.q.id)}
+  else if(t==='q'){const T=ob.tests[l];let ok;
+    if(T.q.type==='r'){const w=V.find(x=>x.id===T.q.id),a=fold(norm(ob.typed||'',l));ok=!!a&&w[l].some(x=>{const n=fold(norm(x,l));return n===a||(l==='en'&&n.startsWith('to ')&&n.slice(3)===a)})}
+    else ok=ob.sel===T.q.id;
+    ob.typed='';answerQ(l,ok)}
   else if(k==='result'){return finishOnb()}
   if(t!=='q')ob.hist.push({key:k,sel:ob.sel});
   ob.key=nextKey(k);
@@ -1303,9 +1330,10 @@ function finishOnb(){
   closeOnb();persist();saveAll();go('home');toast(`Niveau de départ : ${st.lvl} en ${LN[f].name}. Bonne pratique !`);
 }
 $('#onb').onclick=e=>{const b=e.target.closest('button');if(!b||!ob)return;
+  if(b.dataset.k){const ai=$('#ob-ans');if(ai){const p=ai.selectionStart??ai.value.length;ai.value=ai.value.slice(0,p)+b.dataset.k+ai.value.slice(ai.selectionEnd??p);ai.focus();ai.setSelectionRange(p+1,p+1);ai.oninput()}return}
   if(b.id==='ob-go'){if(!b.disabled)obGo();return}
   if(b.id==='ob-back'){const h=ob.hist.pop();if(h){ob.key=h.key;ob.sel=h.sel;if(h.key.startsWith('tin:')){const l=h.key.split(':')[1];delete ob.tests[l]}drawOnb()}return}
-  if(b.dataset.o!=null){ob.sel=b.dataset.o;if(ob.sel==='__skip'){const l=ob.key.split(':')[1];answerQ(l,false);ob.key=nextKey(ob.key);ob.sel=null}drawOnb()}};
+  if(b.dataset.o!=null){ob.sel=b.dataset.o;if(ob.sel==='__skip'){const l=ob.key.split(':')[1];ob.typed='';answerQ(l,false);ob.key=nextKey(ob.key);ob.sel=null}drawOnb()}};
 $('#onb').addEventListener('keydown',e=>{if(e.key==='Enter'&&ob){const g=$('#ob-go');if(g&&!g.disabled){e.preventDefault();obGo()}}});
 $('#redo').onclick=()=>openOnb();
 $('#routine').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;st.goal=+b.dataset.g;saveAll();renderSide();const g=GOALS.find(x=>x[0]===st.goal);toast(`Routine ${g[1]} : ${g[2]}, objectif ${g[0]} XP.`)};
