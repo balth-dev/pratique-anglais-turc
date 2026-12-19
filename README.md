@@ -9,7 +9,7 @@ Application web pour s'entraîner en **anglais** et en **turc** depuis le franç
 - **Questionnaire d'accueil** : langue, niveau ressenti, routine quotidienne (3, 10, 15 ou 30 min), pseudo, puis test de placement adaptatif.
 - **Paliers A1 → C2** : un niveau se débloque quand 70 % des mots du niveau précédent sont maîtrisés, ou en réussissant un test de passage (8/10).
 - **8 exercices** : cartes à répétition espacée, QCM, écriture (clavier turc ç ğ ı İ ö ş ü), dictée audio, phrases à remettre dans l'ordre, prononciation, conversation IA, lexique.
-- **276 mots et 44 phrases** répartis en 22 thèmes.
+- **356 mots et 68 phrases** répartis en 29 thèmes, calés sur la difficulté réelle du CECR (les accents comptent à partir du B2).
 - Objectif du jour, série de jours, astuces de grammaire, bulle de profil, papillons en fin de série.
 
 ## Structure
